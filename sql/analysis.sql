@@ -4,7 +4,7 @@ SELECT product, COUNT(*) AS orders, SUM(credit_cents) AS credit_cents,
        RANK() OVER (ORDER BY SUM(credit_cents) DESC) AS value_rank
 FROM orders GROUP BY product ORDER BY value_rank;
 
--- Brand is inferred from product text; unknown descriptions remain visible.
+-- Brand is inferred from product text. Unknown descriptions remain visible.
 SELECT CASE
          WHEN UPPER(product) LIKE 'SAMSUNG%' THEN 'Samsung'
          WHEN UPPER(product) LIKE 'TECNO%' THEN 'Tecno'

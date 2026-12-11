@@ -11,7 +11,7 @@ This is a targeted comparison, not a validation of every calculation, report, Po
 - Automated Python tests check a small hand-calculated fixture, the strict date boundary, database constraints and reconciliation between Python and SQL.
 - Every order and installment in the generated dashboard payload is compared with its counterpart in the synthetic CSV. Aggregate tests cover counts, contractual value, overdue and allocations, completion and future schedules. The generator was run twice with identical SHA-256 hashes for both generated files.
 - Browser inspection exercised all eleven workspaces, the four Portfolio Metrics topics, brand filtering and reset, calculation-table search and a CSV export. The charts in the metric topics rendered, and real browser captures were saved after loading the views. The screenshot gallery contains only invented records.
-- The standalone Playwright test script is included for repeatable navigation, screenshot and export checks. In the development environment, launching a separate Chromium process was denied by the macOS sandbox, so that script was not completed here. Browser interaction and captures used the available browser's Playwright locator and screenshot interfaces instead.
+- The standalone Playwright suite passed navigation, chart rendering, filters, order lookup, reference search and CSV export across all workspaces and metric topics. In the development environment, Chromium required a single-process launch because the default launch was denied by the macOS sandbox. Temporary screenshots from the test were written outside the repository; the checked-in gallery was captured using the available browser's Playwright locator and screenshot interfaces.
 
 ## Interpretation
 

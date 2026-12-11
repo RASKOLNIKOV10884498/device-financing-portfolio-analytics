@@ -4,12 +4,14 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 
 const root = path.resolve(__dirname, '..');
+const screenshotDir = process.env.SCREENSHOT_OUTPUT_DIR || path.join(root, 'screenshots');
 const pages = ['overview','collections','credit','products','operations','finance','quality','orders','calculations','guide','metrics'];
 const topics = ['portfolio','repayment','products','schedule'];
 
 (async () => {
   const options = {headless:true};
   if (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH) options.executablePath=process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
+  if (process.env.PLAYWRIGHT_SINGLE_PROCESS === '1') options.args=['--single-process','--no-zygote','--disable-gpu'];
   const browser=await chromium.launch(options);
   const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
   const errors=[];
@@ -28,13 +30,13 @@ const topics = ['portfolio','repayment','products','schedule'];
       assert.equal(await page.evaluate(()=>window.__dashboard.page),i);
       assert(await page.locator('#page-heading').isVisible());
       const imageName=pages[i]==='metrics'?'metrics-portfolio':pages[i];
-      await page.screenshot({path:path.join(root,'screenshots',imageName+'.jpg'),type:'jpeg',quality:85,fullPage:true,animations:'disabled'});
+      await page.screenshot({path:path.join(screenshotDir,imageName+'.jpg'),type:'jpeg',quality:85,fullPage:true,animations:'disabled'});
       console.log('Captured',pages[i]);
     }
     for(const topic of topics){
       await page.locator(`[data-pm-topic="${topic}"]`).click(); await ready();
       assert.equal(await page.locator(`[data-pm-topic="${topic}"]`).getAttribute('aria-selected'),'true');
-      await page.screenshot({path:path.join(root,'screenshots',`metrics-${topic}.jpg`),type:'jpeg',quality:85,fullPage:true,animations:'disabled'});
+      await page.screenshot({path:path.join(screenshotDir,`metrics-${topic}.jpg`),type:'jpeg',quality:85,fullPage:true,animations:'disabled'});
       console.log('Captured metrics:',topic);
     }
     await page.locator('[data-page="0"]').click(); await ready();
@@ -44,7 +46,8 @@ const topics = ['portfolio','repayment','products','schedule'];
     await page.locator('[data-reset-all]').first().click(); await ready();
     assert.equal(await page.evaluate(()=>window.__dashboard.orders),96);
     await page.locator('[data-page="7"]').click(); await ready();
-    assert((await page.locator('#content').innerText()).includes('SYN-0001'));
+    assert.equal(await page.locator('#order-input').inputValue(), 'SYN-0001');
+    assert((await page.locator('#order_timeline-body tbody tr').count()) > 0);
     await page.locator('[data-page="8"]').click(); await ready();
     await page.locator('#metric-search').fill('orders');
     assert((await page.locator('#metric-result-area').innerText()).includes('Orders'));

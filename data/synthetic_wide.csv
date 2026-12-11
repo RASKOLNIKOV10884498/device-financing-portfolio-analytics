@@ -1,0 +1,4 @@
+order_sr_id,device,plan_type,total_credit_amount,upfront_amount,first_installment_amount,first_installment_due_date,first_installment_paid_amount,first_installment_is_paid,second_installment_amount,second_installment_due_date,second_installment_paid_amount,second_installment_is_paid
+SYN-001,Example Alpha,Weekly,300,100,100,6/1/2026,40,FALSE,100,6/9/2026,100,TRUE
+SYN-002,Example Beta,Daily,450,150,150,6/8/2026,150,TRUE,150,6/15/2026,,FALSE
+SYN-003,Example Alpha,Weekly,250,50,100,6/2/2026,,FALSE,100,6/16/2026,,FALSE

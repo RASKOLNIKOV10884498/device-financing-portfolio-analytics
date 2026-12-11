@@ -1,4 +1,9 @@
 # Byte-compiled / optimized / DLL files
+# Private assessment files and local extracts must remain outside Git.
+private/
+work/
+*.pbix
+*.zip
 __pycache__/
 *.py[codz]
 *$py.class

@@ -1,0 +1,9 @@
+# Methodology and boundaries
+
+The source assessment is a wide order-level extract with repeated installment columns. The normalizer reads each positive scheduled amount into one installment row, retaining its order ID and schedule position. The relational model has one order to many installments. Monetary amounts are represented as integer pesewas to avoid floating-point addition errors.
+
+For the historical reference date, strict overdue means a scheduled installment due **before** the reporting date with the source paid flag `FALSE`. Installments due on the date are not strict overdue. Missing or unparseable dates are excluded from date-based calculations; unknown payment flags are not treated as unpaid. Reported allocations on overdue installments are summed with blanks contributing zero to the observed sum. This does not prove that blank allocations are zero or that the sum represents reconciled receipts. Scheduled less reported allocations is an arithmetic remainder, not confirmed recoverable debt. Future scheduled obligations are not a cash forecast.
+
+The source documentation describes missing device models, mixed dates and identifiers, and possible income outliers. It describes a customer, financing, installment and date model in Power BI. The provided PBIX contains report definitions and an embedded model; its model calculations have not been independently decoded or validated here. The public fixture is invented and does not reproduce the real portfolio distribution.
+
+The private reference includes additional measures, operational classifications, exception handling and payment-timing rules beyond this initial normalizer. The code does not claim to reproduce all those measures. Before using it with other data, review duplicate order IDs, ambiguous dates, status values, precision, missing values and payment evidence against the source systems.

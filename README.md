@@ -8,7 +8,7 @@ An end-to-end analysis of a device-financing portfolio: turn wide repayment sche
 
 ![Executive overview of the synthetic device financing dashboard](screenshots/overview.jpg)
 
-[Explore the dashboard locally](#explore-the-dashboard) · [View the gallery](#dashboard-gallery) · [Reproduce the analysis](#reproduce-the-analysis) · [Read the methodology](docs/methodology.md)
+[Open the live dashboard](https://raskolnikov10884498.github.io/device-financing-portfolio-analytics/dashboard/) · [Run it locally](#explore-the-dashboard) · [View the gallery](#dashboard-gallery) · [Reproduce the analysis](#reproduce-the-analysis) · [Read the methodology](docs/methodology.md)
 
 ## The business problem
 
@@ -54,7 +54,7 @@ More views: [executive overview](screenshots/overview.jpg), [calculation referen
 
 ## Explore the dashboard
 
-From the repository root, start a local-only server and open the displayed address in a current browser:
+Open the [live synthetic dashboard](https://raskolnikov10884498.github.io/device-financing-portfolio-analytics/dashboard/), or run it locally. From the repository root, start a local-only server and open the displayed address in a current browser:
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
@@ -89,4 +89,4 @@ docs/           Definitions, validation and known limitations
 scripts/        Deterministic synthetic-data generator
 ```
 
-The dashboard retains the original assessment's visual structure and interactive workspaces while replacing embedded source records and fixed reference results. It is an offline portfolio demo, not a production collections system. No live hosting is configured.
+The dashboard retains the original assessment's visual structure and interactive workspaces while replacing embedded source records and fixed reference results. It is a portfolio demonstration, not a production collections system.

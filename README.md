@@ -90,3 +90,10 @@ scripts/        Deterministic synthetic-data generator
 ```
 
 The dashboard retains the original assessment's visual structure and interactive workspaces while replacing embedded source records and fixed reference results. It is a portfolio demonstration, not a production collections system.
+
+## Project documentation
+
+- [Project walkthrough](docs/project-walkthrough.md) — the business problem, each stage of the work, calculations, validation and limitations.
+- [Data dictionary](docs/data-dictionary.md) — implemented order and installment fields, wide-to-long mapping and relationship diagram.
+- [Architecture diagrams](docs/architecture.md) — private and synthetic data boundaries, analysis flow, dashboard hosting and verification.
+- [Methodology](docs/methodology.md) and [validation notes](docs/validation.md) — concise definitions and the scope of evidence checks.

@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": {"test:dashboard": "node tests/dashboard.spec.cjs"},
+  "devDependencies": {"playwright": "1.62.1"}
+}

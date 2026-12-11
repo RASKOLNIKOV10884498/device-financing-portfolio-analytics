@@ -11,6 +11,9 @@ SELECT CASE
          WHEN UPPER(product) LIKE 'ITEL%' THEN 'itel'
          WHEN UPPER(product) LIKE 'HMD%' THEN 'HMD'
          WHEN UPPER(product) LIKE 'INFINIX%' THEN 'Infinix'
+         WHEN UPPER(product) LIKE 'NOVA%' THEN 'Nova'
+         WHEN UPPER(product) LIKE 'LUMEN%' THEN 'Lumen'
+         WHEN UPPER(product) LIKE 'ORBIT%' THEN 'Orbit'
          ELSE 'Unmapped'
        END AS brand, COUNT(*) AS orders, SUM(credit_cents) AS credit_cents
 FROM orders GROUP BY brand ORDER BY orders DESC;
@@ -23,6 +26,14 @@ SELECT o.plan, COUNT(*) AS overdue_installments,
 FROM orders o JOIN installments i ON i.order_id = o.order_id
 WHERE i.due_date < :as_of AND i.paid_flag = 'FALSE'
 GROUP BY o.plan;
+
+-- Completion of installments due through the reporting date, by plan.
+SELECT o.plan, COUNT(*) AS due_through,
+       SUM(CASE WHEN i.paid_flag = 'TRUE' THEN 1 ELSE 0 END) AS marked_paid,
+       SUM(i.scheduled_cents) AS scheduled_cents,
+       SUM(CASE WHEN i.paid_flag = 'TRUE' THEN i.scheduled_cents ELSE 0 END) AS paid_scheduled_cents
+FROM orders o JOIN installments i ON i.order_id = o.order_id
+WHERE i.due_date <= :as_of GROUP BY o.plan;
 
 -- Future contractual schedule, not a cash forecast.
 SELECT substr(due_date, 1, 7) AS due_month, COUNT(*) AS installments,

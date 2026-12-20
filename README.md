@@ -1,14 +1,18 @@
 # Device financing portfolio analytics
 
-An end-to-end analysis of a device-financing portfolio: turn wide repayment schedules into decision-ready measures for collections, credit, operations and financial planning.
+[![Portfolio checks](https://github.com/RASKOLNIKOV10884498/device-financing-portfolio-analytics/actions/workflows/quality.yml/badge.svg)](https://github.com/RASKOLNIKOV10884498/device-financing-portfolio-analytics/actions/workflows/quality.yml)
+
+[Open the live dashboard](https://raskolnikov10884498.github.io/device-financing-portfolio-analytics/dashboard/) · [Project walkthrough](#project-walkthrough-from-assessment-to-public-portfolio) · [Data dictionary](#data-dictionary-and-relationship-diagram) · [Architecture diagrams](#architecture-and-data-flow) · [Dashboard gallery](#dashboard-gallery) · [Run the analysis](#reproduce-the-analysis)
+
+**Which accounts should a collections team review first?** In this synthetic portfolio, **22 of 75 overdue orders account for 50.99% of gross overdue value**. Those 22 are a starting point for checking receipts and allocations before contacting anyone.
+
+I turned a spreadsheet with repeated payment columns into one row per installment, then checked the same calculations in Python and SQLite. That lets a reviewer trace a dashboard total back to the agreements and due dates behind it.
 
 **Python · SQLite SQL · Power BI modelling · HTML / JavaScript · Plotly**
 
 > **The dashboard and all figures below use generated, fictional data.** They illustrate the analytical approach developed for a SAMETRO assessment; they are not SAMETRO business results. The original assessment data and files are not included.
 
 ![Executive overview of the synthetic device financing dashboard](screenshots/overview.jpg)
-
-[Open the live dashboard](https://raskolnikov10884498.github.io/device-financing-portfolio-analytics/dashboard/) · [Project walkthrough](#project-walkthrough-from-assessment-to-public-portfolio) · [Data dictionary](#data-dictionary-and-relationship-diagram) · [Architecture diagrams](#architecture-and-data-flow) · [Dashboard gallery](#dashboard-gallery) · [Run the analysis](#reproduce-the-analysis)
 
 ## The business problem
 
@@ -74,7 +78,9 @@ python3 -m unittest discover -s tests -v
 
 Regenerate the fictional dataset and dashboard payload deterministically with `python3 scripts/generate_synthetic.py`. The smaller `data/synthetic_wide.csv` is a hand-checkable test fixture. The SQL runner creates the schema in memory, loads normalized data and executes [the queries](sql/analysis.sql). Output monetary integers are pesewas; divide by 100 for GHS. A compatible private CSV can be supplied by path for local analysis, but should remain outside the repository.
 
-For the optional automated browser suite, install Node.js dependencies with `npm install`, install Chromium with `npx playwright install chromium`, and run `npm run test:dashboard`. It exercises navigation, filters, reference search and download and captures screenshots. Browser installation is only needed for that suite.
+[Portfolio checks](.github/workflows/quality.yml) run the Python tests and the Chromium dashboard suite on pull requests and pushes to main. The workflow uses only the fictional data in this repository.
+
+To run the browser suite locally, install Node.js dependencies with `npm ci`, install Chromium with `npx playwright install chromium`, and run `npm run test:dashboard`. It exercises navigation, filters, reference search and download and captures screenshots. Browser installation is only needed for that suite.
 
 ## Repository map
 

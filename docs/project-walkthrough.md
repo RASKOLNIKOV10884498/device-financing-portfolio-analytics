@@ -2,7 +2,7 @@
 
 This guide follows the device-financing analysis from its business question to the published demonstration. It explains the decisions behind the Python, SQL and dashboard work, and where the evidence stops. For a concise introduction, start with the [README](../README.md); for fields and relationships, see the [data dictionary](data-dictionary.md); for the system view, see the [architecture diagrams](architecture.md).
 
-> **Public-data boundary:** the dashboard and numerical examples in this repository are generated, fictional data. They do not report SAMETRO business performance. The original assessment dataset, Power BI file and supporting documents remain outside the public repository.
+> **Public-data boundary:** the dashboard and numerical examples in this repository are generated, fictional data. They do not report SAMETRO business performance. The separate Power BI download contains the original assessment model. The source CSV and supporting documents remain private.
 
 ## The business problem
 
@@ -112,7 +112,7 @@ The standalone Playwright suite passed navigation, chart, filter, order-lookup, 
 
 ## Stage 11 — Publish the public-safe portfolio
 
-The repository contains the generated dataset, public analysis code, adapted dashboard, documentation, tests and screenshot gallery. It excludes the private CSV, PBIX and assessment reports. GitHub Pages serves the static project files, and the README links to the [live synthetic dashboard](https://raskolnikov10884498.github.io/device-financing-portfolio-analytics/dashboard/).
+The repository contains the generated dataset, public analysis code, adapted dashboard, documentation, tests and screenshot gallery. The submitted PBIX is available separately in `power-bi/`. The standalone source CSV and supporting reports remain private. GitHub Pages serves the static project files, and the README links to the [live synthetic dashboard](https://raskolnikov10884498.github.io/device-financing-portfolio-analytics/dashboard/).
 
 Pages is a file-hosting service in this design. It is not a live transaction database, a payment service or a backend for customer accounts. Git history and proposed files should be reviewed before publishing future changes.
 

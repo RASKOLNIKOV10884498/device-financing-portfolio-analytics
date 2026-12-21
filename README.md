@@ -2,15 +2,25 @@
 
 [![Portfolio checks](https://github.com/RASKOLNIKOV10884498/device-financing-portfolio-analytics/actions/workflows/quality.yml/badge.svg)](https://github.com/RASKOLNIKOV10884498/device-financing-portfolio-analytics/actions/workflows/quality.yml)
 
-[Open the live dashboard](https://raskolnikov10884498.github.io/device-financing-portfolio-analytics/dashboard/) · [Project walkthrough](#project-walkthrough-from-assessment-to-public-portfolio) · [Data dictionary](#data-dictionary-and-relationship-diagram) · [Architecture diagrams](#architecture-and-data-flow) · [Dashboard gallery](#dashboard-gallery) · [Run the analysis](#reproduce-the-analysis)
+[Open the live dashboard](https://raskolnikov10884498.github.io/device-financing-portfolio-analytics/dashboard/) · [Download Power BI report](https://github.com/RASKOLNIKOV10884498/device-financing-portfolio-analytics/raw/refs/heads/main/power-bi/SAMETRO.pbix) · [Project walkthrough](#project-walkthrough-from-assessment-to-public-portfolio) · [Data dictionary](#data-dictionary-and-relationship-diagram) · [Architecture diagrams](#architecture-and-data-flow) · [Dashboard gallery](#dashboard-gallery) · [Run the analysis](#reproduce-the-analysis)
 
-**Which accounts should a collections team review first?** In this synthetic portfolio, **22 of 75 overdue orders account for 50.99% of gross overdue value**. Those 22 are a starting point for checking receipts and allocations before contacting anyone.
+**Which accounts should a collections team review first?** On 9 June 2026, **22 of 75 overdue orders accounted for GHS 8,280** in scheduled payments, just over half of the synthetic portfolio’s gross overdue value.
 
-I turned a spreadsheet with repeated payment columns into one row per installment, then checked the same calculations in Python and SQLite. That lets a reviewer trace a dashboard total back to the agreements and due dates behind it.
+| Orders ranked by overdue value | Gross overdue | Share |
+| --- | ---: | ---: |
+| First 22 | GHS 8,280 | 50.99% |
+| Remaining 53 | GHS 7,960 | 49.01% |
+| **All 75** | **GHS 16,240** | **100%** |
 
-**Python · SQLite SQL · Power BI modelling · HTML / JavaScript · Plotly**
+I reshaped repeated spreadsheet columns into one row per installment and checked the totals in Python and SQLite. Gross overdue counts the full scheduled amount of each unpaid installment due before the snapshot. Partial receipts can reduce the actual balance.
 
-> **The dashboard and all figures below use generated, fictional data.** They illustrate the analytical approach developed for a SAMETRO assessment; they are not SAMETRO business results. The original assessment data and files are not included.
+**Try it in the dashboard.** Select **Review top 22 orders** in the [live dashboard](https://raskolnikov10884498.github.io/device-financing-portfolio-analytics/dashboard/) and open an order to inspect its payment history. Reconcile receipts and allocations before using the ranking for customer outreach.
+
+## Power BI assessment report
+
+[Download SAMETRO.pbix](https://github.com/RASKOLNIKOV10884498/device-financing-portfolio-analytics/raw/refs/heads/main/power-bi/SAMETRO.pbix) and open it in Power BI Desktop. The submitted report contains the **original assessment model**. Start with Overview, then explore Repayment, Collections, Cash flow, Operations and Order volume.
+
+The **web dashboard**, screenshots and numerical examples here use synthetic records. Expect different totals across the two reports. The Python and SQLite tests cover the synthetic analysis. They do not validate the embedded Power BI measures.
 
 ![Executive overview of the synthetic device financing dashboard](screenshots/overview.jpg)
 
@@ -112,7 +122,7 @@ The full walkthrough, data dictionary and architecture diagrams are included bel
 
 This guide follows the device-financing analysis from its business question to the published demonstration. It explains the decisions behind the Python, SQL and dashboard work, and where the evidence stops. For a concise introduction, start with the [README](#device-financing-portfolio-analytics); for fields and relationships, see the [data dictionary](#data-dictionary-and-relationship-diagram); for the system view, see the [architecture diagrams](#architecture-and-data-flow).
 
-> **Public-data boundary:** the dashboard and numerical examples in this repository are generated, fictional data. They do not report SAMETRO business performance. The original assessment dataset, Power BI file and supporting documents remain outside the public repository.
+> **Public-data boundary:** the dashboard and numerical examples in this repository are generated, fictional data. They do not report SAMETRO business performance. The separate Power BI download contains the original assessment model. The source CSV and supporting documents remain private.
 
 ### The business problem
 
@@ -222,7 +232,7 @@ The standalone Playwright suite passed navigation, chart, filter, order-lookup, 
 
 ### Stage 11 — Publish the public-safe portfolio
 
-The repository contains the generated dataset, public analysis code, adapted dashboard, documentation, tests and screenshot gallery. It excludes the private CSV, PBIX and assessment reports. GitHub Pages serves the static project files, and the README links to the [live synthetic dashboard](https://raskolnikov10884498.github.io/device-financing-portfolio-analytics/dashboard/).
+The repository contains the generated dataset, public analysis code, adapted dashboard, documentation, tests and screenshot gallery. The submitted PBIX is available separately in `power-bi/`. The standalone source CSV and supporting reports remain private. GitHub Pages serves the static project files, and the README links to the [live synthetic dashboard](https://raskolnikov10884498.github.io/device-financing-portfolio-analytics/dashboard/).
 
 Pages is a file-hosting service in this design. It is not a live transaction database, a payment service or a backend for customer accounts. Git history and proposed files should be reviewed before publishing future changes.
 
@@ -328,7 +338,7 @@ Strict overdue requires a valid due date before the reporting date and a `FALSE`
 
 ## Architecture and data flow
 
-These diagrams describe the project as implemented. The private assessment informed the analysis and its definitions; the public portfolio uses invented data. GitHub Pages serves static files and is not a live financial system. For the project narrative see the [walkthrough](#project-walkthrough-from-assessment-to-public-portfolio), and for field-level definitions see the [data dictionary](#data-dictionary-and-relationship-diagram).
+These diagrams describe the project as implemented. The web dashboard uses invented data. The submitted Power BI report contains its own assessment model and runs independently. GitHub Pages serves static files and is not a live financial system. For the project narrative see the [walkthrough](#project-walkthrough-from-assessment-to-public-portfolio), and for field-level definitions see the [data dictionary](#data-dictionary-and-relationship-diagram).
 
 ### 1. From source review to reproducible analysis
 
@@ -337,7 +347,7 @@ The private materials are reviewed to understand the business problem, source st
 ```mermaid
 flowchart TD
     subgraph PRIVATE["Private review boundary"]
-        A["Assessment CSV, PBIX,<br/>reports and evidence"]
+        A["Assessment CSV,<br/>reports and evidence"]
         B["Review grain, definitions<br/>and data quality"]
         A --> B
     end

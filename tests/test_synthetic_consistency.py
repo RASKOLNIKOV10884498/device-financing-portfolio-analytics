@@ -27,6 +27,17 @@ class SyntheticConsistencyTest(unittest.TestCase):
             self.assertEqual((payload['orders'][actual[0]]['id'], actual[6], actual[1], actual[2], actual[4], bool(actual[3])),
                              (oid, position, due, amount, allocation, flag == 'TRUE'))
 
+    def test_review_cutoff_and_partial_allocation(self):
+        gross = {}
+        for oid, _, due, amount, _, flag in self.installments:
+            if due < '2026-06-09' and flag == 'FALSE':
+                gross[oid] = gross.get(oid, 0) + amount
+        ranked = sorted(gross.values(), reverse=True)
+        self.assertLess(sum(ranked[:21]) * 2, sum(ranked))
+        self.assertEqual(sum(ranked[:22]), 828000)
+        self.assertEqual(round(100 * sum(ranked[:22]) / sum(ranked), 2), 50.99)
+        self.assertIn(('SYN-0004', 1, '2026-05-11', 14000, 3500, 'FALSE'), self.installments)
+
     def test_python_sql_reconcile_synthetic_portfolio(self):
         summary = totals(self.orders, self.installments, '2026-06-09')
         self.assertEqual(summary, {'orders':96, 'products':6, 'credit_cents':15840000,

@@ -3,6 +3,7 @@
 private/
 work/
 *.pbix
+!/power-bi/SAMETRO.pbix
 *.zip
 __pycache__/
 *.py[codz]

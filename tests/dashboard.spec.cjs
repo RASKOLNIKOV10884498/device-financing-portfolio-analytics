@@ -25,10 +25,22 @@ const topics = ['portfolio','repayment','products','schedule'];
     const actual=await page.evaluate(()=>window.__dashboard);
     const expected=await page.evaluate(()=>{const cutoff='2026-06-09',r=DATA.installments,o=DATA.orders,late=r.filter(x=>x[1]<cutoff&&!x[3]);return {orders:o.length,installments:r.length,credit:o.reduce((n,x)=>n+x.credit,0)/100,strictUnpaid:late.length,gross:late.reduce((n,x)=>n+x[2],0)/100,affected:new Set(late.map(x=>x[0])).size}});
     for(const [key,value] of Object.entries(expected)) assert.equal(actual[key],value,key);
+    const ranked=page.locator('[data-queue-go="half"]');
+    assert.match(await ranked.innerText(),/22 orders/i);
+    await ranked.click(); await ready();
+    assert.equal(await page.locator('[data-queue="half"]').getAttribute('aria-pressed'),'true');
+    assert.match(await page.locator('[data-queue="half"]').innerText(),/^22/);
+    await page.locator('[data-queue="all"]').click(); await ready();
     for(let i=0;i<pages.length;i++){
       await page.locator(`[data-page="${i}"]`).click(); await ready();
       assert.equal(await page.evaluate(()=>window.__dashboard.page),i);
       assert(await page.locator('#page-heading').isVisible());
+      if ([1,2,5,6].includes(i)){
+        const ids=await page.locator('.example [data-order]').evaluateAll(nodes=>nodes.map(n=>n.dataset.order));
+        assert.equal(ids.length,({1:4,2:4,5:1,6:3})[i]);
+        assert.equal(new Set(ids).size,ids.length);
+        if(i===5)assert.deepEqual(ids,['SYN-0004']);
+      }
       const imageName=pages[i]==='metrics'?'metrics-portfolio':pages[i];
       await page.screenshot({path:path.join(screenshotDir,imageName+'.jpg'),type:'jpeg',quality:85,fullPage:true,animations:'disabled'});
       console.log('Captured',pages[i]);

@@ -1,6 +1,6 @@
 # Architecture and data flow
 
-These diagrams describe the project as implemented. The private assessment informed the analysis and its definitions; the public portfolio uses invented data. GitHub Pages serves static files and is not a live financial system. For the project narrative see the [walkthrough](project-walkthrough.md), and for field-level definitions see the [data dictionary](data-dictionary.md).
+These diagrams describe the project as implemented. The web dashboard uses invented data. The submitted Power BI report contains its own assessment model and runs independently. GitHub Pages serves static files and is not a live financial system. For the project narrative see the [walkthrough](project-walkthrough.md), and for field-level definitions see the [data dictionary](data-dictionary.md).
 
 ## 1. From source review to reproducible analysis
 
@@ -9,7 +9,7 @@ The private materials are reviewed to understand the business problem, source st
 ```mermaid
 flowchart TD
     subgraph PRIVATE["Private review boundary"]
-        A["Assessment CSV, PBIX,<br/>reports and evidence"]
+        A["Assessment CSV,<br/>reports and evidence"]
         B["Review grain, definitions<br/>and data quality"]
         A --> B
     end

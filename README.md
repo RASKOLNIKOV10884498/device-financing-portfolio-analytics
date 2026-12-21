@@ -16,6 +16,21 @@ I reshaped repeated spreadsheet columns into one row per installment and checked
 
 **Try it in the dashboard.** Select **Review top 22 orders** in the [live dashboard](https://raskolnikov10884498.github.io/device-financing-portfolio-analytics/dashboard/) and open an order to inspect its payment history. Reconcile receipts and allocations before using the ranking for customer outreach.
 
+## Executive review
+
+| View | Decision to explore |
+| --- | --- |
+| Overview | How much scheduled value can a team examine? The oldest two aging bands contain 83.99% of gross overdue value. Aging uses each installment’s due date. |
+| Collections simulator | Two reviewers working five hours each at 30 minutes per order can review 20 orders. Ranking by value covers GHS 7,720. Compare oldest-first at the same capacity and export the selected queue. |
+| Credit analysis | Daily plans hold 64.16% of overdue value. Weekly plans have a higher unpaid share of installments due before the snapshot (23.47% versus 17.88%). Compare plans over their first four payments. |
+| Action plan | Assign receipt checks, review workload, reminder testing and missing-model follow-up to named teams. Targets are proposed and outcomes are unmeasured. |
+
+![Staffing simulator with the ranked synthetic queue](screenshots/simulator.jpg)
+
+The simulator rounds available minutes divided by minutes per order down to whole reviews. Coverage is capped at the number of overdue orders. Oldest-first breaks ties by gross overdue amount. Review coverage cannot tell us how much cash will be recovered.
+
+The burden comparison treats the generated income as monthly GHS and divides scheduled payments in the first 30 days by that amount. It excludes upfront payments and other commitments. This assumption supports exploration only. The later-payment comparison requires all first four installments due before the snapshot within the selected window and counts orders missing at least one of installments two through four.
+
 ## Power BI assessment report
 
 [Download SAMETRO.pbix](https://github.com/RASKOLNIKOV10884498/device-financing-portfolio-analytics/raw/refs/heads/main/power-bi/SAMETRO.pbix) and open it in Power BI Desktop. The submitted report contains the **original assessment model**. Start with Overview, then explore Repayment, Collections, Cash flow, Operations and Order volume.

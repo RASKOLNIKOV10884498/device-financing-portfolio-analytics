@@ -35,3 +35,5 @@ Run the checks with Python 3. The tests verify synthetic results and the Power B
 ```sh
 python3 -m unittest discover -s tests
 ```
+
+[Run the dashboard accessibility and keyboard checks](.github/browser/README.md)
